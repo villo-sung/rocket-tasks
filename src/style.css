@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+
+  --color-purple-400: #a78bfa;
+  --color-purple-500: #8275e6;
+  --color-purple-600: #6b46c1;
+  --color-purple-900: #581c87;
+
+  --color-green-500: #04d361;
+  
+  --color-gray-50: #f8f8f8;
+  --color-gray-100: #e1e1e6;
+  --color-gray-200: #a8a8b3;
+  --color-gray-300: #737380;
+  --color-gray-400: #52525b;
+  --color-gray-500: #414149;
+  --color-gray-600: #3d3d44;
+  --color-gray-700: #3a3a40;
+  --color-gray-800: #29292e;
+  --color-gray-850: #1f2729;
+  --color-gray-900: #121214;
+
+  --font-family-sans: 'Inter', system-ui, sans-serif
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-gray-850);
+  color: var(--color-white);
+}
+
+* {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
