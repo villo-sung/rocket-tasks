@@ -125,26 +125,55 @@
     </div>
 </template>
 
-<script setup lang="ts">
+<script>
 import { Eye, EyeOff, Lock, Rocket, User, UserPlus } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { useAuthStore } from '../store/auth-store';
+import { useRouter } from 'vue-router';
 
-const authStore = useAuthStore()
+export default {
+    name: 'Register',
+    components: {
+        Eye,
+        EyeOff,
+        Lock,
+        Rocket,
+        User,
+        UserPlus
+    },
+    setup() {
+        const authStore = useAuthStore()
+        const router = useRouter()
 
-const showPassword = ref(false)
+        const loading = ref(false)
+        const showPassword = ref(false)
 
-const form = ref({
-    username: '',
-    password: ''
-})
+        const form = ref({
+            username: '',
+            password: ''
+        })
 
-const togglePasswordVisibility = () => {
-    showPassword.value = !showPassword.value
+        const togglePasswordVisibility = () => {
+            showPassword.value = !showPassword.value
+
+            const passwordInput = document.getElementById('password')
+
+            if (passwordInput) {
+                passwordInput.type = showPassword.value ? 'text' : 'password'
+            }
+        }
+
+        const handleSubmit = async () => {
+            await authStore.register(form.value)
+        }
+
+        return {
+            authStore,
+            showPassword,
+            form,
+            togglePasswordVisibility,
+            handleSubmit
+        }
+    }
 }
-
-const handleSubmit = () => {
-    console.log(form.value)
-}
-
 </script>

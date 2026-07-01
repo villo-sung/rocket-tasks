@@ -88,6 +88,16 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  const logout = () => {
+    token.value = null
+    user.value = null
+    error.value = null
+
+    storage.remove('token')
+    storage.remove('user')
+    router.push('/login')
+  }
+
   const checkAuth = () => {
     const savedToken = storage.get('token')
     const savedUser = storage.get('user')
@@ -110,6 +120,7 @@ export const useAuthStore = defineStore('auth', () => {
     username,
     login,
     register,
-    checkAuth
+    checkAuth,
+    logout
   }
 })

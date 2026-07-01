@@ -13,6 +13,10 @@
 
       <menu-item v-if="!isAuthenticated" title="Register" redirect-to="/register" />
 
+      <button @click="handleLogout" v-if="isAuthenticated" class="px-4 py-2 rounded-lg text-gray-600 dark:text-gray-300 bg-transparent border border-gray-200 dark:border-gray-700 cursor-pointer transition-all duration-200 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-purple-500 dark:hover:text-purple-400">
+        Logout
+      </button>
+
       <button class="px-4 py-2 rounded-lg text-gray-600 dark:text-gray-300 bg-transparent border border-gray-200 dark:border-gray-700 cursor-pointer transition-all duration-200 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-purple-500 dark:hover:text-purple-400" @click="toggleTheme">
         {{ isDark ? 'Light' : 'Dark' }}
       </button>
@@ -23,9 +27,9 @@
 <script>
   import MenuItem from './menu-item.vue';
   import { useTheme } from '../composables/use-theme';
-import { useAuthStore } from '../store/auth-store.ts';
-import { Rocket } from 'lucide-vue-next';
-import { computed } from 'vue';
+  import { useAuthStore } from '../store/auth-store.ts';
+  import { Rocket } from 'lucide-vue-next';
+  import { computed } from 'vue';
 
   export default {
     name: 'NavBar',
@@ -40,11 +44,16 @@ import { computed } from 'vue';
       const isAuthenticated = computed(() => authStore.isAuthenticated)
       const username = computed(() => authStore.username)
 
+      const handleLogout = () => {
+        authStore.logout()
+      }
+
       return {
         isDark,
         toggleTheme,
         isAuthenticated,
-        username
+        username,
+        handleLogout
       }
     }
   }
